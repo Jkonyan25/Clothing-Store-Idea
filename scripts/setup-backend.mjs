@@ -95,9 +95,12 @@ await call('PATCH', `${config}?updateMask=passwordPolicyConfig`, {
     passwordPolicyVersions: [{ customStrengthOptions: { minPasswordLength: 12, maxPasswordLength: 128 } }]
   }
 });
-await call('PATCH', `${config}?updateMask=notification.sendEmail.callbackUri`, {
+/* Free projects may not change where email links point. Then they open Google's
+   own confirmation page first and return to the store's sign-in page. */
+const links = await call('PATCH', `${config}?updateMask=notification.sendEmail.callbackUri`, {
   notification: { sendEmail: { callbackUri: new URL('account-action.html', site.url).href } }
-});
+}, { allow: [400] });
+if (!links.ok) step(`Email links will use Google's own page (${links.data.error?.message})`);
 
 step('Creating the database');
 const firestore = 'https://firestore.googleapis.com/v1';

@@ -13,7 +13,7 @@
 <link rel="preload" href="assets/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css?v=0fcf05ae">
 <script src="assets/guard.js?v=d68ca0ee"></script>
-<script type="module" src="assets/account.js?v=93521772"></script>
+<script type="module" src="assets/account.js?v=ab5bd871"></script>
 </head>
 <body data-page="account">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,8 +28,115 @@
 </header>
 <main id="main">
 <section class="card">
-  <h1>Your account</h1>
-  <p>Accounts are not open yet. You can still <a href="index.html#contact">send a message</a>.</p>
+  <div id="account-loading"><h1>Your account</h1><p>Loading your details.</p></div>
+  <div id="account" hidden>
+    <div class="account-head">
+      <div><h1>Your account</h1><p id="account-email" class="quiet"></p></div>
+      <button class="button plain" type="button" id="sign-out">Sign out</button>
+    </div>
+
+    <form class="form" id="profile-form" novalidate>
+      <h2>Details</h2>
+      <div class="pair">
+      <div class="field">
+      <label for="first-name">First name</label>
+      
+      <input id="first-name" name="first-name" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="first-name-error">
+      <p class="error" id="first-name-error" hidden></p>
+    </div>
+      <div class="field">
+      <label for="last-name">Last name</label>
+      
+      <input id="last-name" name="last-name" type="text" autocomplete="family-name" maxlength="60" required aria-describedby="last-name-error">
+      <p class="error" id="last-name-error" hidden></p>
+    </div>
+      </div>
+      <div class="pair">
+      <div class="field">
+      <label for="tee-size">T-shirt size</label>
+      <select id="tee-size" name="tee-size">
+        <option value="">Not sure yet</option>
+        <option value="m">Medium</option><option value="l">Large</option><option value="xl">X-Large</option><option value="2xl">2X-Large</option>
+      </select>
+    </div>
+      <div class="field">
+      <label for="hoodie-size">Hoodie size</label>
+      <select id="hoodie-size" name="hoodie-size">
+        <option value="">Not sure yet</option>
+        <option value="m">Medium</option><option value="l">Large</option><option value="xl">X-Large</option><option value="2xl">2X-Large</option>
+      </select>
+    </div>
+      </div>
+      <p class="status" role="status" data-status hidden></p>
+      <button class="button" type="submit">Save details</button>
+    </form>
+
+    <details class="drawer"><summary>Change password</summary>
+      <form class="form" id="password-form" novalidate>
+        <div class="field">
+      <label for="pw-current">Current password</label>
+      
+      <div class="reveal">
+        <input id="pw-current" name="pw-current" type="password" autocomplete="current-password" maxlength="128" required autocapitalize="none" spellcheck="false" aria-describedby="pw-current-error">
+        <button type="button" data-reveal="pw-current" aria-pressed="false">Show</button>
+      </div>
+      <p class="error" id="pw-current-error" hidden></p>
+    </div>
+        <div class="field">
+      <label for="pw-new">New password</label>
+      <p class="hint" id="pw-new-hint">At least 12 characters. A few unrelated words works well.</p>
+      <div class="reveal">
+        <input id="pw-new" name="pw-new" type="password" autocomplete="new-password" maxlength="128" required autocapitalize="none" spellcheck="false" aria-describedby="pw-new-hint pw-new-error" data-new-password>
+        <button type="button" data-reveal="pw-new" aria-pressed="false">Show</button>
+      </div>
+      <p class="error" id="pw-new-error" hidden></p>
+    </div>
+        <p class="status" role="status" data-status hidden></p>
+        <button class="button" type="submit">Change password</button>
+        <p class="quiet">This signs you out on your other devices.</p>
+      </form>
+    </details>
+
+    <details class="drawer"><summary>Change email</summary>
+      <form class="form" id="email-form" novalidate>
+        <div class="field">
+      <label for="new-email">New email</label>
+      
+      <input id="new-email" name="new-email" type="email" autocomplete="email" maxlength="254" required aria-describedby="new-email-error" autocapitalize="none" spellcheck="false">
+      <p class="error" id="new-email-error" hidden></p>
+    </div>
+        <div class="field">
+      <label for="email-password">Current password</label>
+      
+      <div class="reveal">
+        <input id="email-password" name="email-password" type="password" autocomplete="current-password" maxlength="128" required autocapitalize="none" spellcheck="false" aria-describedby="email-password-error">
+        <button type="button" data-reveal="email-password" aria-pressed="false">Show</button>
+      </div>
+      <p class="error" id="email-password-error" hidden></p>
+    </div>
+        <p class="status" role="status" data-status hidden></p>
+        <button class="button" type="submit">Send confirmation link</button>
+        <p class="quiet">Your email changes once you open the link sent to the new address.</p>
+      </form>
+    </details>
+
+    <details class="drawer"><summary>Delete account</summary>
+      <form class="form" id="delete-form" novalidate>
+        <p>This permanently deletes your sign-in and saved details.</p>
+        <div class="field">
+      <label for="delete-password">Current password</label>
+      
+      <div class="reveal">
+        <input id="delete-password" name="delete-password" type="password" autocomplete="current-password" maxlength="128" required autocapitalize="none" spellcheck="false" aria-describedby="delete-password-error">
+        <button type="button" data-reveal="delete-password" aria-pressed="false">Show</button>
+      </div>
+      <p class="error" id="delete-password-error" hidden></p>
+    </div>
+        <p class="status" role="status" data-status hidden></p>
+        <button class="button danger" type="submit">Delete account</button>
+      </form>
+    </details>
+  </div>
 </section>
 </main>
 <footer class="foot">

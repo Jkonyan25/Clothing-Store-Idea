@@ -13,7 +13,7 @@
 <link rel="preload" href="assets/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css?v=0fcf05ae">
 <script src="assets/guard.js?v=d68ca0ee"></script>
-<script type="module" src="assets/account.js?v=93521772"></script>
+<script type="module" src="assets/account.js?v=ab5bd871"></script>
 </head>
 <body data-page="account-action">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,8 +28,36 @@
 </header>
 <main id="main">
 <section class="card">
-  <h1>Confirm it’s you</h1>
-  <p>Accounts are not open yet. You can still <a href="index.html#contact">send a message</a>.</p>
+  <h1 id="action-title">One moment</h1>
+  <p id="action-text">Checking your link.</p>
+  <p class="status" role="status" data-status hidden></p>
+  <form class="form" id="action-form" novalidate hidden>
+    <div id="action-current" hidden>
+    <div class="field">
+      <label for="current-password">Your password</label>
+      
+      <div class="reveal">
+        <input id="current-password" name="current-password" type="password" autocomplete="current-password" maxlength="128" required autocapitalize="none" spellcheck="false" aria-describedby="current-password-error">
+        <button type="button" data-reveal="current-password" aria-pressed="false">Show</button>
+      </div>
+      <p class="error" id="current-password-error" hidden></p>
+    </div>
+    </div>
+    <div id="action-new" hidden>
+    <div class="field">
+      <label for="new-password">New password</label>
+      <p class="hint" id="new-password-hint">At least 12 characters. A few unrelated words works well.</p>
+      <div class="reveal">
+        <input id="new-password" name="new-password" type="password" autocomplete="new-password" maxlength="128" required autocapitalize="none" spellcheck="false" aria-describedby="new-password-hint new-password-error" data-new-password>
+        <button type="button" data-reveal="new-password" aria-pressed="false">Show</button>
+      </div>
+      <p class="error" id="new-password-error" hidden></p>
+    </div>
+    </div>
+    <p class="status" role="status" data-status hidden></p>
+    <button class="button" type="submit" id="action-submit">Continue</button>
+  </form>
+  <p id="action-next" hidden><a href="sign-in.html">Go to sign in</a></p>
 </section>
 </main>
 <footer class="foot">

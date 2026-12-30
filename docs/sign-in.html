@@ -13,7 +13,7 @@
 <link rel="preload" href="assets/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css?v=0fcf05ae">
 <script src="assets/guard.js?v=d68ca0ee"></script>
-<script type="module" src="assets/account.js?v=93521772"></script>
+<script type="module" src="assets/account.js?v=ab5bd871"></script>
 </head>
 <body data-page="sign-in">
 <a class="skip" href="#main">Skip to content</a>
@@ -29,7 +29,28 @@
 <main id="main">
 <section class="card">
   <h1>Sign in</h1>
-  <p>Accounts are not open yet. You can still <a href="index.html#contact">send a message</a>.</p>
+  <form class="form" id="sign-in-form" novalidate>
+    <p class="status" role="status" data-status hidden></p>
+    <div class="field">
+      <label for="email">Email</label>
+      
+      <input id="email" name="email" type="email" autocomplete="username" maxlength="254" required aria-describedby="email-error" autocapitalize="none" spellcheck="false">
+      <p class="error" id="email-error" hidden></p>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      
+      <div class="reveal">
+        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required autocapitalize="none" spellcheck="false" aria-describedby="password-error">
+        <button type="button" data-reveal="password" aria-pressed="false">Show</button>
+      </div>
+      <p class="error" id="password-error" hidden></p>
+    </div>
+    <label class="check"><input type="checkbox" id="keep" name="keep"><span>Keep me signed in on this device</span></label>
+    <button class="button" type="submit">Sign in</button>
+  </form>
+  <p><a href="forgot-password.html">Forgot your password?</a></p>
+  <p>New here? <a href="register.html">Create an account</a></p>
 </section>
 </main>
 <footer class="foot">

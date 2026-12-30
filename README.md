@@ -19,12 +19,14 @@ Then run `npm install` once and `npm run build`. The finished site is written to
 How accounts are protected:
 
 - Google Firebase Authentication stores passwords as salted hashes. This site never stores or logs them.
-- An email address must be confirmed, with the password, before the account works.
-- Passwords need 12 characters and are checked against known breaches without sending the password.
+- An email address must be confirmed before the account works.
+- Passwords need 12 characters, enforced by Google. Sign-up and the account page also check them against known breaches, without sending the password.
 - `firestore.rules` lets a signed-in, confirmed customer reach their own record and nothing else. Nobody can list accounts.
 - Changing a password or email, or deleting an account, asks for the current password again.
 - Sign-in ends with the tab, or after 30 idle minutes. "Keep me signed in" lasts 14 days without a visit.
 - A strict content policy blocks outside scripts, and pages refuse to load inside other sites.
+
+Links in account emails open Google's own confirmation page, because free Firebase projects can't change that address. `account-action.html` is ready to take over, and adds a breach check to password resets, if the project is upgraded.
 
 Known limits of GitHub Pages: it can't send security headers, and every project under the same `github.io` address shares browser storage. Moving to a custom domain fixes the second.
 
