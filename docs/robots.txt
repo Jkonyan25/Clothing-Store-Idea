@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jkonyan25.github.io/Clothing-Store-Idea/sitemap.xml

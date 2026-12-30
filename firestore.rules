@@ -1,0 +1,48 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Only the account's owner, and only after confirming their email address.
+    function isVerifiedOwner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.email_verified == true;
+    }
+
+    function isName(value) {
+      return value is string && value.size() >= 1 && value.size() <= 60;
+    }
+
+    function isSize(value) {
+      return value in ['', 'm', 'l', 'xl', '2xl'];
+    }
+
+    // The exact set of fields, each one checked. Anything extra is refused.
+    function isProfile(data) {
+      return data.keys().hasOnly(['firstName', 'lastName', 'teeSize', 'hoodieSize', 'createdAt', 'updatedAt'])
+        && data.keys().hasAll(['firstName', 'lastName', 'teeSize', 'hoodieSize', 'createdAt', 'updatedAt'])
+        && isName(data.firstName)
+        && isName(data.lastName)
+        && isSize(data.teeSize)
+        && isSize(data.hoodieSize)
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{uid} {
+      // `get` only: nobody can list or search accounts.
+      allow get: if isVerifiedOwner(uid);
+      allow create: if isVerifiedOwner(uid)
+        && isProfile(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isVerifiedOwner(uid)
+        && isProfile(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isVerifiedOwner(uid);
+    }
+
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}
