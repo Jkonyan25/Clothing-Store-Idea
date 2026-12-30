@@ -27,6 +27,9 @@ async function call(method, url, body, { quota = true, allow = [] } = {}) {
     if (/Tos Not Accepted/i.test(text)) {
       throw new Error('This Google account has not accepted the Firebase terms yet. Accept them at https://console.firebase.google.com/?forceCheckTos=true and run this again.');
     }
+    if (/terms of service/i.test(text)) {
+      throw new Error('This Google account has not accepted the Google Cloud terms yet. Accept them at https://console.developers.google.com/terms/cloud and run this again.');
+    }
     /* Newly enabled services take a little while to answer. */
     if (attempt < 8 && (response.status >= 500 || response.status === 429 || /SERVICE_DISABLED|has not been used|USER_PROJECT_DENIED/.test(text))) {
       await sleep(5000);
@@ -60,8 +63,14 @@ await wait(usage, (await call('POST', `${usage}/projects/${project}/services:bat
 
 step('Adding Firebase');
 const firebase = 'https://firebase.googleapis.com/v1beta1';
-const added = await call('POST', `${firebase}/projects/${project}:addFirebase`, {}, { allow: [409] });
-if (added.ok) await wait(firebase, added.data);
+if (!(await call('GET', `${firebase}/projects/${project}`, null, { allow: [403, 404] })).ok) {
+  const added = await call('POST', `${firebase}/projects/${project}:addFirebase`, {}, { allow: [403, 409] });
+  /* Google answers a bare 403 when the account hasn't accepted Firebase's terms. */
+  if (added.status === 403) {
+    throw new Error(`Open https://console.firebase.google.com, choose "Add Firebase to Google Cloud project", pick ${project}, accept the terms, then run this again.`);
+  }
+  if (added.ok) await wait(firebase, added.data);
+}
 
 let app = (await call('GET', `${firebase}/projects/${project}/webApps`)).data.apps?.[0];
 app ??= await wait(firebase, (await call('POST', `${firebase}/projects/${project}/webApps`, { displayName: 'Store website' })).data);
