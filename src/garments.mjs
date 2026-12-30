@@ -1,0 +1,20 @@
+/* Flat drawings of each garment, used until product photos are added. */
+export const garments = {
+  tee: `<svg class="garment" viewBox="0 0 400 440" aria-hidden="true" focusable="false">
+  <path class="g-inside" d="M146 50C168 34 232 34 254 50C250 92 150 92 146 50Z"/>
+  <path class="g-body" d="M146 50C152 96 248 96 254 50L294 64C320 74 336 94 346 120L380 212L320 238L298 190C299 262 300 334 302 408C240 416 160 416 98 408C100 334 101 262 102 190L80 238L20 212L54 120C64 94 80 74 106 64Z"/>
+  <path class="g-line" d="M134 54C142 114 258 114 266 54"/>
+  <path class="g-line" d="M294 64C288 108 292 150 298 190M106 64C112 108 108 150 102 190"/>
+  <path class="g-stitch" d="M375 199L315 225M25 199L85 225M302 396C240 404 160 404 98 396"/>
+</svg>`,
+  hoodie: `<svg class="garment" viewBox="0 0 400 440" aria-hidden="true" focusable="false">
+  <path class="g-body" d="M136 92L104 106C82 116 72 136 66 162L30 366L28 396L76 404L82 374L108 226C109 288 108 334 106 388L106 418C160 425 240 425 294 418L294 388C292 334 291 288 292 226L318 374L324 404L372 396L370 366L334 162C328 136 318 116 296 106L264 92Z"/>
+  <path class="g-body" d="M136 96C120 52 150 12 200 10C250 12 280 52 264 96C246 132 154 132 136 96Z"/>
+  <path class="g-inside" d="M158 88C146 54 168 30 200 29C232 30 254 54 242 88C230 112 170 112 158 88Z"/>
+  <path class="g-line" d="M200 119L200 134M108 226C104 184 108 142 116 101M292 226C296 184 292 142 284 101"/>
+  <path class="g-line" d="M30 366L82 374M370 366L318 374M106 388C160 395 240 395 294 388"/>
+  <path class="g-line" d="M136 390L138 338L164 284L236 284L262 338L264 390"/>
+  <path class="g-stitch" d="M143 338L168 290M257 338L232 290"/>
+  <path class="g-cord" d="M178 116C174 140 178 164 174 190M222 116C226 138 221 160 225 184"/>
+</svg>`
+};
